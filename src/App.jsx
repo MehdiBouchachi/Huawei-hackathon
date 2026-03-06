@@ -14,12 +14,13 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { Toaster } from "react-hot-toast";
 import Booking from "./pages/Booking";
 import Checkin from "./pages/Checkin";
-import ProtectedRoute from "./ui/ProtectedRoute";
 import { DarkModeProvider } from "./context/DarkModeContext";
 import { GlobalStyles } from "./styles/GlobalStyles";
 import Products from "./pages/Products";
 import CreateProduct from "./pages/CreateProduct";
 import EditProduct from "./pages/EditProduct";
+import Areas from "./pages/Areas";
+import FireDashboard from "./pages/FireDashboard";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -38,16 +39,12 @@ function App() {
         <GlobalStyles />
         <BrowserRouter>
           <Routes>
-            <Route
-              element={
-                <ProtectedRoute>
-                  <AppLayout />
-                </ProtectedRoute>
-              }
-            >
+            <Route element={<AppLayout />}>
               <Route index element={<Navigate replace to="dashboard" />} />
 
-              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="dashboard" element={<FireDashboard />} />
+
+              <Route path="areas" element={<Areas />} />
 
               <Route path="bookings" element={<Bookings />} />
               <Route path="products" element={<Products />} />
